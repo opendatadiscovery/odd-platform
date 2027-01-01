@@ -33,7 +33,7 @@ jobs:
           GENERATE_SOURCEMAP: false
           CI: false
         run: ./gradlew jibDockerBuild -x test --no-daemon --image opendatadiscovery/${{ github.event.repository.name }} --scan -Pversion=cve
-      - uses: aquasecurity/trivy-action@0.11.2
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "opendatadiscovery/odd-platform:cve"
           format: "table"
